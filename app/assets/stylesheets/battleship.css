@@ -155,7 +155,7 @@ main {
 /* Game Board */
 .grid {
   display: grid;
-  grid-template-columns: repeat(10, 1fr);
+  grid-template-columns: repeat(10, minmax(0, 1fr));
   gap: 2px;
   background: #ccc;
   padding: 2px;
@@ -173,7 +173,10 @@ main {
   align-items: center;
   justify-content: center;
   font-size: 1.5rem;
+  line-height: 1;
   position: relative;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .cell:hover:not(.hit):not(.miss) {
@@ -211,10 +214,54 @@ main {
   background: #c0392b;
 }
 
+/* Board coordinates: numbers across the top, letters down the left */
+.board-frame {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  grid-template-rows: 1.5rem auto;
+  grid-template-areas:
+    ".    cols"
+    "rows grid";
+  max-width: calc(500px + 1.5rem);
+  margin: 0 auto;
+}
+
+.board-frame .grid {
+  grid-area: grid;
+  max-width: none;
+  margin: 0;
+}
+
+.board-frame .col-labels,
+.board-frame .row-labels {
+  display: grid;
+  gap: 2px;
+  padding: 2px;
+  color: #666;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.board-frame .col-labels {
+  grid-area: cols;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+}
+
+.board-frame .row-labels {
+  grid-area: rows;
+  grid-template-rows: repeat(10, minmax(0, 1fr));
+}
+
+.board-frame .label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 /* Boards Container */
 .boards-container {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 2rem;
   margin: 2rem 0;
 }

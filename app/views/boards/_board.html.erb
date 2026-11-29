@@ -8,6 +8,18 @@
      data-battleship-board-game-id-value="<%= game.id %>"
      data-battleship-board-can-fire-value="<%= can_fire %>">
 
+  <div class="board-frame">
+  <div class="col-labels" aria-hidden="true">
+    <% Board::GRID_SIZE.times do |i| %>
+      <div class="label"><%= i + 1 %></div>
+    <% end %>
+  </div>
+  <div class="row-labels" aria-hidden="true">
+    <% Board::GRID_SIZE.times do |i| %>
+      <div class="label"><%= ('A'.ord + i).chr %></div>
+    <% end %>
+  </div>
+
   <div class="grid">
     <% Board::GRID_SIZE.times do |y| %>
       <% Board::GRID_SIZE.times do |x| %>
@@ -45,16 +57,5 @@
     <% end %>
   </div>
 
-  <div class="coordinates">
-    <div class="row-labels">
-      <% Board::GRID_SIZE.times do |i| %>
-        <div class="label"><%= ('A'.ord + i).chr %></div>
-      <% end %>
-    </div>
-    <div class="col-labels">
-      <% Board::GRID_SIZE.times do |i| %>
-        <div class="label"><%= i + 1 %></div>
-      <% end %>
-    </div>
   </div>
 </div>
